@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Proposta</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fce7f3;
+      overflow: hidden;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #9d174d;
+      margin-bottom: 20px;
+    }
+
+    .emoji {
+      font-size: 3.5rem;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      padding: 20px 50px;
+      font-size: 1.5rem;
+      border-radius: 50px;
+      border: 4px solid;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    #yesBtn {
+      background-color: #22c55e;
+      color: white;
+      border-color: #16a34a;
+      margin-right: 20px;
+    }
+
+    #noBtn {
+      background-color: #ef4444;
+      color: white;
+      border-color: #b91c1c;
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .success-screen {
+      padding: 40px;
+      border: 2px solid #f9a8d4;
+      background-color: #fbcfe8;
+      border-radius: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .success-screen h2 {
+      font-size: 2rem;
+      color: #9d174d;
+      font-family: monospace;
+      margin-bottom: 20px;
+    }
+
+    .ghost {
+      width: 100px;
+      animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Corações flutuando */
+    .floating-heart {
+      position: absolute;
+      color: #f9a8d4;
+      font-size: 2rem;
+      opacity: 0.7;
+      animation: floatUp 4s infinite ease-in;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(-100vh);
+        opacity: 1;
+      }
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 10px;
+      right: 20px;
+      font-size: 0.9rem;
+      color: #9d174d;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="main">
+    <div>
+      <img src="https://customer-assets.emergentagent.com/job_83ad2f26-94df-4951-84e9-b2b2766d1bfd/artifacts/lro6b50l_ghost3.png" alt="Fantasma" class="ghost" style="position: absolute; top: 30px; right: 30px; width: 80px;">
+    </div>
+
+    <h1>Quer namorar comigo?</h1>
+    <div class="emoji">🥺👉👈</div>
+
+    <div>
+      <button id="yesBtn" class="btn">Sim 💖</button>
+      <button id="noBtn" class="btn">Não 💔</button>
+    </div>
+
+    <div class="hint">💡 Dica: tente clicar no "Não" 😉</div>
+  </div>
+
+  <div class="container hidden" id="success">
+    <div class="success-screen">
+      <h2>{ erro: "Um usuário com este nome já existe" }</h2>
+      <img src="https://customer-assets.emergentagent.com/job_83ad2f26-94df-4951-84e9-b2b2766d1bfd/artifacts/lro6b50l_ghost3.png" alt="Fantasma" class="ghost">
+      <p style="font-size: 1.5rem; color: #be185d; margin-top: 20px;">💖 Parabéns! Você está comprometido(a)! 💖</p>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const main = document.getElementById('main');
+    const success = document.getElementById('success');
+
+    yesBtn.addEventListener('click', () => {
+      main.classList.add('hidden');
+      success.classList.remove('hidden');
+    });
+
+    noBtn.addEventListener('mouseenter', () => {
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      const newX = Math.random() * maxX;
+      const newY = Math.random() * maxY;
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+    });
+
+    // Corações flutuantes
+    for (let i = 0; i < 10; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.textContent = '💕';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = Math.random() * 100 + 'vh';
+      heart.style.animationDelay = (Math.random() * 4) + 's';
+      heart.style.fontSize = (1 + Math.random() * 2) + 'rem';
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
